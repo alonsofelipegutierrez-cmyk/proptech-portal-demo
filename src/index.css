@@ -1,0 +1,253 @@
+/* v226 -- ANTES esta línea cargaba, por su cuenta, un set de fuentes
+   DISTINTO al que ya carga index.html (Outfit y Playfair Display acá,
+   Cormorant Garamond y DM Sans allá) -- 5 familias en total contando las
+   dos rutas, con Cormorant Garamond y Space Mono descargándose DOS VECES
+   por caminos separados que ni se enteraban entre sí. Ahora esta línea
+   se elimina del todo -- index.html ya es la única fuente de verdad de
+   qué tipografías carga el sitio (Cormorant Garamond para títulos, DM
+   Sans para el resto del texto, Space Mono como acento en etiquetas
+   chicas). Menos peso descargado, y una sola voz de marca consistente
+   en todo el sitio, sin excepciones. */
+@import "tailwindcss";
+
+@theme {
+  --color-la-black: #0B0C10;
+  --color-la-charcoal: #1C1E24;
+  --color-la-gold: #C4963A;
+  --color-la-gold-light: #E5C384;
+  --color-la-gold-dim: rgba(196, 150, 58, 0.08);
+  --color-la-gold-border: rgba(196, 150, 58, 0.25);
+  --color-la-cream: #FCFAF7;
+  --color-la-sand: #E6E0D4;
+  --color-la-sand-light: #F7F5F0;
+  --color-la-sand-dim: rgba(230, 224, 212, 0.4);
+  --color-la-white: #FFFFFF;
+
+  --color-indigo-50: #FCFAF7;
+  --color-indigo-100: #F3EFE9;
+  --color-indigo-150: #EAE2D5;
+  --color-indigo-200: #E5C384;
+  --color-indigo-500: #DFB15B;
+  --color-indigo-600: #C4963A;
+  --color-indigo-700: #AB802E;
+  --color-indigo-800: #8E6A21;
+  --color-indigo-900: #0B0C10;
+
+  --color-slate-50: #F7F5F0;
+  --color-slate-100: #EAE2D5;
+  --color-slate-200: #DFD7C7;
+  --color-slate-300: #C6BCAC;
+  --color-slate-400: #9E9484;
+  --color-slate-500: #786E5E;
+  --color-slate-705: #3E382F;
+  --color-slate-800: #1C1E24;
+  --color-slate-900: #0B0C10;
+  --color-slate-950: #060709;
+
+  --color-panel: #FFFFFF;
+  --color-card: #FFFFFF;
+  --color-card-hover: #FCFAF7;
+  --color-surface-value: rgba(11, 12, 16, 0.03);
+  --color-surface-2: rgba(11, 12, 16, 0.05);
+  --color-border-1: rgba(196, 150, 58, 0.15);
+  --color-border-2: rgba(196, 150, 58, 0.3);
+
+  --color-text-primary: #0B0C10;
+  --color-text-secondary: #3D404A;
+  --color-text-muted: #7E828F;
+
+  --color-status-available: #10B981;
+  --color-status-reserved: #F59E0B;
+  --color-status-sold: #EF4444;
+  --color-status-coming: #C4963A;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", "Inter", system-ui, sans-serif;
+  --font-mono: "Space Mono", monospace;
+}
+
+:root {
+  /* Marca Portal Demo CSS Variables */
+  --la-black: #0B0C10;
+  --la-charcoal: #1C1E24;
+  --la-gold: #C4963A;
+  --la-gold-light: #E5C384;
+  --la-gold-dim: rgba(196, 150, 58, 0.08);
+  --la-gold-border: rgba(196, 150, 58, 0.25);
+  --la-cream: #FCFAF7;
+  --la-sand: #E6E0D4;
+  --la-sand-light: #F7F5F0;
+  --la-white: #FFFFFF;
+
+  /* Superficies */
+  --panel: #FFFFFF;
+  --card: #FFFFFF;
+  --card-hover: #FCFAF7;
+  --surface: rgba(11, 12, 16, 0.03);
+  --surface-2: rgba(11, 12, 16, 0.05);
+  --border-1: rgba(196, 150, 58, 0.15);
+  --border-2: rgba(196, 150, 58, 0.3);
+
+  /* Texto */
+  --text-primary: #0B0C10;
+  --text-secondary: #3D404A;
+  --text-muted: #7E828F;
+
+  /* SemÃ¡nticos */
+  --status-available: #10b981;
+  --status-reserved: #f59e0b;
+  --status-sold: #ef4444;
+  --status-coming: #C4963A;
+
+  /* TipografÃ­a */
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "DM Sans", "Inter", system-ui, sans-serif;
+  --mono: 'Space Mono', monospace;
+
+  /* Layout */
+  --nav-h: 64px;
+  --sidebar-w: 300px;
+  --sidebar-collapsed: 72px;
+  --content-max: 1440px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+}
+
+body {
+  font-family: var(--sans);
+  background-color: #F7F5F0;
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+}
+
+/* v222 -- ANTES cada bot\u00f3n/link/campo defin\u00eda su propio estilo de foco
+   por su cuenta (algunos con un anillo decente, otros directamente sin
+   ninguno, solo un cambio sutil de color de borde) -- casi imperceptible
+   navegando con teclado en varios lugares del sitio. Esta regla \u00fanica y
+   global pisa cualquier estilo suelto que hubiera antes, garantizando el
+   mismo anillo fuerte (2px, dorado de marca, con separaci\u00f3n del borde
+   para que se note bien) en TODA la interfaz, sin excepciones.
+   :focus-visible (no :focus a secas) es a prop\u00f3sito -- solo aparece
+   navegando con teclado (Tab), nunca al hacer clic con el mouse, que es
+   el comportamiento esperado en cualquier sitio moderno. */
+:focus-visible {
+  outline: 2px solid #C4963A !important;
+  outline-offset: 2px !important;
+}
+
+/* Fallback overrides for compiled dark mode Tailwind declarations with luxurious high-contrast gold, black, sand and white */
+.bg-\[\#080A0D\], .bg-\[\#080a0d\] {
+  background-color: #0B0C10 !important;
+}
+.bg-\[\#0E1014\], .bg-\[\#0e1014\] {
+  background-color: #121319 !important;
+}
+.bg-\[\#13161B\], .bg-\[\#13161b\] {
+  background-color: #1C1E24 !important;
+}
+.bg-\[\#181C22\], .bg-\[\#181c22\] {
+  background-color: #242730 !important;
+}
+.bg-\[\#13161B\]\/40, .bg-\[\#13161b\]\/40 {
+  background-color: rgba(28, 30, 36, 0.4) !important;
+}
+.bg-\[\#080A0D\]\/90, .bg-[#080A0D]/90 {
+  background-color: rgba(11, 12, 16, 0.9) !important;
+}
+.bg-\[\#13161B\]\/50, .bg-[#13161B]/50 {
+  background-color: rgba(28, 30, 36, 0.5) !important;
+}
+
+/* Custom text alignments to high-contrast luxury theme */
+.text-\[\#F0EDE8\], .text-\[\#f0ede8\] {
+  color: #FCFAF7 !important;
+}
+.text-\[\#FAFAF8\], .text-\[\#fafaf8\] {
+  color: #FFFFFF !important;
+}
+.text-\[\#E2B95A\], .text-\[\#e2b95a\], .text-\[\#C4963A\], .text-\[\#c4963a\] {
+  color: #C4963A !important;
+}
+.text-\[\#A8A4A0\], .text-\[\#a8a4a0\] {
+  color: #E6E0D4 !important;
+}
+.text-\[\#5A5755\], .text-\[\n5a5755\], .text-\[\#5A5755\] {
+  color: #9E9484 !important;
+}
+
+/* Border corrections to luxurious gold and charcoal */
+.border-white\/5 {
+  border-color: rgba(196, 150, 58, 0.08) !important;
+}
+.border-white\/10 {
+  border-color: rgba(196, 150, 58, 0.2) !important;
+}
+.border-white\/15, .border-white\/20 {
+  border-color: rgba(196, 150, 58, 0.35) !important;
+}
+
+/* Custom Scrollbar styled for high-end look */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F5F0;
+}
+::-webkit-scrollbar-thumb {
+  background: #C4963A;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E5C384;
+}
+
+/* Panorama Crossfade Anim */
+.pano-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.pano-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 600ms ease-in-out;
+}
+
+/* Gold-themed luxury pulse animation */
+@keyframes goldPulse {
+  0% {
+    transform: scale(0.9);
+    box-shadow: 0 0 0 0 rgba(196, 150, 58, 0.8);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 8px rgba(196, 150, 58, 0);
+  }
+  100% {
+    transform: scale(0.9);
+    box-shadow: 0 0 0 0 rgba(196, 150, 58, 0);
+  }
+}
+
+.hotspot-pulse {
+  animation: goldPulse 2s infinite;
+}
+
+/* Custom map tooltip */
+.custom-map-tooltip {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+.custom-map-tooltip .leaflet-tooltip-tip {
+  display: none !important;
+}
